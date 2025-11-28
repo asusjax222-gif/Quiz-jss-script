@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Quiz Game</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #0c84ee;
+            background-image: url('https://i.pinimg.com/1200x/7c/3d/93/7c3d93d70b9d19cbb6dcc5bbf6b22f94.jpg'); 
+            background-repeat: no-repeat;
+            background-size: cover;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            text-align: center;
+        }
+
+        .container {
+        color: rgb(252, 10, 10);                        
+        background: rgba(230, 9, 9, 0.946);        
+        padding: 20px;
+        border-radius: 10px;
+        max-width: 600px;
+        margin: 50px auto;                   
+        text-align: center;
+    }
+
+         h1, p {
+        color: rgb(255, 29, 4);
+        text-shadow: 0 0 10px rgb(241, 11, 141);
+        }
+
+        p {
+            font-size: 1.2em;
+            max-width: 600px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .container {
+        width: 60%;
+         margin: 50px auto;
+         padding: 20px;
+         background: rgba(255, 255, 255, 0.4); 
+         border-radius: 10px;
+         backdrop-filter: blur(4px);           
+         box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+
+        .quiz-info {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Welcome to the JavaScript Quiz Game!</h1>
+        <p>Test your knowledge with a series of questions. Try to get as many correct answers as possible. Refresh the page to play quiz again!!</p>
+
+
+    
+    <script>
+        const quizQuestions = [
+            {
+                question: "What is the capital of India?",
+                answer: "Delhi"
+            },
+            {
+                question: "What is 90 + 10?",
+                answer: "100"
+            },
+            {
+                question: "What color is the sky on a clear day?",
+                answer: "blue"
+            },
+            {
+                question: "Who wrote 'Romeo and Juliet'?",
+                answer: "William Shakespeare"
+            },
+            {
+                question: "What is the largest planet in our solar system?",
+                answer: "jupiter"
+            }
+        ];
+
+        function runQuiz() {
+            let score = 0;
+
+            for (let i = 0; i < quizQuestions.length; i++) {
+                let userAnswer = prompt(quizQuestions[i].question);
+                
+                userAnswer = userAnswer.toLowerCase().trim();
+                
+                if (userAnswer === quizQuestions[i].answer) {
+                    score++;
+                    alert("Correct!");
+                } else {
+                    alert("Incorrect. The correct answer is: " + quizQuestions[i].answer);
+                }
+            }
+            
+            alert("Quiz complete! Your final score is: " + score + " out of " + quizQuestions.length);
+        }
+
+        runQuiz();
+    </script>
+</body>
+</html>
